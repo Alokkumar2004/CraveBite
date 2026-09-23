@@ -19,10 +19,26 @@ app.use(cookieParser());
 
 // Security & Logging
 app.use(helmet());
+
+// Updated CORS configuration to support both local development and live Vercel frontend
+const allowedOrigins = [
+  'http://localhost:5173',
+  'http://localhost:3000',
+  'https://crave-bite-one.vercel.app'
+];
+
 app.use(cors({
-  origin: 'http://localhost:5173',
+  origin: function (origin, callback) {
+    // Allow non-browser requests (like Postman or server-to-server) or allowed origins
+    if (!origin || allowedOrigins.indexOf(origin) !== -1) {
+      callback(null, true);
+    } else {
+      callback(new Error('Not allowed by CORS'));
+    }
+  },
   credentials: true
 }));
+
 if (process.env.NODE_ENV === 'development') {
   app.use(morgan('dev'));
 }
