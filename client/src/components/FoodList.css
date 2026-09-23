@@ -1,0 +1,190 @@
+/* client/src/components/FoodList.css */
+.food-section {
+  max-width: 1400px; /* Increased to comfortably fit 5 items */
+  margin: 0 auto;
+  padding: 2rem 1rem 5rem 1rem;
+}
+
+.food-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+/* === REBUILT FOOD HEADER & MENU TITLE === */
+.food-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.05), rgba(249, 115, 22, 0.05));
+  padding: 1.25rem 1.75rem;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+}
+
+.food-header h2 {
+  font-size: 2.5rem !important;
+  font-weight: 900 !important;
+  color: #ffffff !important;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin: 0 !important;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Adds a vibrant colored accent tag before the text */
+.food-header h2::before {
+  content: '';
+  display: inline-block;
+  width: 10px;
+  height: 40px;
+  background: linear-gradient(to bottom, #ef4444, #f97316);
+  border-radius: 4px;
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.6);
+}
+
+/* Removes the old underline since we have the accent bar now */
+.food-header h2::after {
+  display: none;
+}
+
+.food-search-input {
+  padding: 0.875rem 1.25rem;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 350px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.food-search-input::placeholder {
+  color: var(--text-light);
+}
+
+.food-search-input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15);
+}
+
+/* === FULL-SCREEN CATEGORY FILTERS === */
+.category-filters {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  align-items: center;
+  width: 100%;
+  overflow-x: auto; /* Swipeable on mobile */
+  padding: 0.5rem 0.25rem;
+  scrollbar-width: none; 
+}
+
+.category-filters::-webkit-scrollbar {
+  display: none; 
+}
+
+/* On desktop, center the buttons and allow them to wrap naturally */
+@media (min-width: 768px) {
+  .category-filters {
+    justify-content: center;
+    flex-wrap: wrap;
+    overflow-x: visible;
+  }
+}
+
+.filter-btn {
+  padding: 0.6rem 1.8rem;
+  border-radius: 25px; /* Sleek pill shape */
+  border: 2px solid var(--border-color);
+  background: var(--bg-card);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 600;
+  font-size: 1rem;
+  white-space: nowrap; 
+  flex-shrink: 0; 
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.filter-btn:hover {
+  background: var(--bg-main);
+  border-color: var(--primary-color);
+  transform: translateY(-2px); /* Slight lift effect */
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.15);
+}
+
+.filter-btn.active {
+  background: linear-gradient(135deg, var(--primary-color), #f97316);
+  color: white;
+  border-color: transparent;
+  box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3); /* Adds a glowing drop shadow */
+}
+/* ============================== */
+
+/* === RESPONSIVE GRID (Exactly 5 items in a row on Desktop) === */
+.food-grid {
+  display: grid;
+  gap: 2.5rem;
+  grid-template-columns: repeat(1, 1fr); /* 1 column on mobile */
+}
+
+@media (min-width: 576px) {
+  .food-grid { grid-template-columns: repeat(2, 1fr); } /* 2 columns on small tablets */
+}
+@media (min-width: 768px) {
+  .food-grid { grid-template-columns: repeat(3, 1fr); } /* 3 columns on tablets */
+}
+@media (min-width: 1024px) {
+  .food-grid { grid-template-columns: repeat(4, 1fr); } /* 4 columns on laptops */
+}
+@media (min-width: 1280px) {
+  .food-grid { grid-template-columns: repeat(5, 1fr); } /* 5 columns on desktop */
+}
+/* ============================== */
+
+/* Grouped state classes together */
+.loading-text, .error-text, .empty-text, .loading-state, .empty-state {
+  text-align: center;
+  font-size: 1.25rem;
+  color: var(--text-light);
+  padding: 4rem 0;
+}
+
+.error-text { color: var(--primary-color); }
+
+.load-more-container {
+  text-align: center;
+  margin-top: 4rem;
+}
+
+.btn-load-more {
+  background-color: var(--bg-card);
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  padding: 1rem 2.5rem;
+  border-radius: 9999px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-load-more:hover {
+  background-color: var(--bg-elevated);
+  border-color: var(--primary-color);
+  color: var(--primary-color);
+  transform: translateY(-2px);
+}
