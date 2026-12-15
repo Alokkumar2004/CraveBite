@@ -8,13 +8,13 @@ const {
   getAllOrders, 
   rateOrder 
 } = require('../controllers/orderController');
-const { protect } = require('../middleware/authMiddleware');
+const { protect, admin } = require('../middleware/authMiddleware');
 
 router.post('/', protect, createOrder);
 router.get('/my-orders', protect, getMyOrders);
 
 // Added: Route to fetch all orders for the admin dashboard (matches backendApi.get('/orders'))
-router.get('/', protect, getAllOrders);
+router.get('/', protect, admin, getAllOrders);
 
 router.patch('/:id/cancel', protect, cancelOrder);
 

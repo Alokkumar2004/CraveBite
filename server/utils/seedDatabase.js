@@ -138,10 +138,13 @@ const sampleFoods = [
 
 const seedDatabase = async () => {
   try {
-    // Delete all existing items in the database to prevent duplicates
-    await Food.deleteMany({});
-    
-    // Insert all 105 items
+    // Seed only a new, empty database; never erase production menu data at startup.
+    const existingFoods = await Food.countDocuments();
+    if (existingFoods > 0) {
+      console.log(`Database already has ${existingFoods} food items; skipping seed.`);
+      return;
+    }
+
     await Food.insertMany(sampleFoods);
     
     console.log(`Database re-seeded successfully with ${sampleFoods.length} food items!`);

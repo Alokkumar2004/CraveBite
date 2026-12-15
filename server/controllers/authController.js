@@ -55,6 +55,8 @@ const logoutUser = (req, res) => {
   res.cookie('jwt', '', {
     httpOnly: true,
     expires: new Date(0),
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
   });
   res.status(200).json({ success: true, message: 'Logged out successfully' });
 };
@@ -85,8 +87,6 @@ const updateUserProfile = async (req, res, next) => {
 
     user.name = req.body.name || user.name;
     if (req.body.password) user.password = req.body.password;
-    if (req.body.isPremium !== undefined) user.isPremium = req.body.isPremium;
-
     const updatedUser = await user.save();
     res.json({
       success: true,

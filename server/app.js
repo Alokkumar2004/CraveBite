@@ -21,16 +21,20 @@ app.use(cookieParser());
 app.use(helmet());
 
 // Updated CORS configuration to support both local development and live Vercel frontend
-const allowedOrigins = [
+const localOrigins = [
   'http://localhost:5173',
   'http://localhost:3000',
-  'https://crave-bite-one.vercel.app'
 ];
+const configuredOrigins = (process.env.CLIENT_URL || '')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+const allowedOrigins = new Set([...localOrigins, ...configuredOrigins]);
 
 app.use(cors({
   origin: function (origin, callback) {
     // Allow non-browser requests (like Postman or server-to-server) or allowed origins
-    if (!origin || allowedOrigins.indexOf(origin) !== -1) {
+    if (!origin || allowedOrigins.has(origin)) {
       callback(null, true);
     } else {
       callback(new Error('Not allowed by CORS'));

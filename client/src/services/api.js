@@ -2,7 +2,9 @@
 import axios from 'axios';
 
 export const backendApi = axios.create({
-  baseURL: 'http://localhost:5000/api',
+  // Set VITE_API_URL in Vercel (for example, https://your-api.onrender.com/api).
+  // Keep localhost as the development fallback only.
+  baseURL: import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:5000/api' : '/api'),
   withCredentials: true,
 });
 
